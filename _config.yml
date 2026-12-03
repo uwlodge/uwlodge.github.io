@@ -1,7 +1,8 @@
+
 title: The Lodge
-description: UW Law and Environmental Graduate Student Collaboration - Field trips, education, and stakeholder engagement in natural resources and environmental stewardship
-baseurl: "/thelodge"
-url: "https://clinton-alden.github.io"
+description: University of Washington environmental student organization connecting science, law, and policy through field trips, education, and community.
+baseurl: ""
+url: "https://uwlodge.github.io"
 author: The Lodge Collective
 
 # Build settings
