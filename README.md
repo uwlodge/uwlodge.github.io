@@ -6,8 +6,8 @@ This guide is intended for future club officers, including those with no coding 
 
 ## Important links
 
-- Website: https://clinton-alden.github.io/thelodge/
-- Repository: https://github.com/clinton-alden/thelodge
+- Website: https://uwlodge.github.io/
+- Repository: https://github.com/uwlodge/uwlodge.github.io
 - Instagram: https://www.instagram.com/thelodge.uw/ (@thelodge.uw)
 - Listserv: https://mailman23.u.washington.edu/mailman/listinfo/thelodge
 - Website contact email: thelodge@uw.edu
@@ -183,3 +183,15 @@ To download a snapshot for review, use the green Code button → Download ZIP on
 | GitHub will not upload a folder | Use the `.gitkeep` method in section 4, then upload the individual images. |
 
 After publishing, visit the homepage, About Us, Events, and Photos pages. Verify the nav, calendar, listserv, email, Instagram, poster associations and photo viewer on desktop and mobile. Check that poster-only cards have no Photos button. For a development review, a fresh repository ZIP is useful, but a deployed browser test is still needed to verify the final rendered site.
+
+## Search visibility and SEO
+
+The official website is https://uwlodge.github.io/. The homepage title and preferred site name are **The Lodge at UW**. The other page titles are About Us | The Lodge at UW, Events | The Lodge at UW, and Photos | The Lodge at UW. Each page has its own description and self-referencing canonical URL. The homepage is the preferred destination for searches for the organization itself; Google ultimately chooses the title and ranking. Keep the other pages indexable and do not point their canonical URLs at the homepage. When linking from UW directories, Instagram, or partner websites, use the homepage URL. The home page also contains Organization and WebSite JSON-LD. Social previews use the existing lake photograph; `favicon.png` is a square version of the Lodge logo. These settings do not affect the visible page layout.
+
+- Google Search Console: https://search.google.com/search-console/ — use the URL-prefix property `https://uwlodge.github.io/`. Future officers should receive access from an existing verified owner.
+- Keep Google's verification HTML file (if present) unchanged in the repository root. Do not delete verification files or revoke existing ownership until a successor is verified.
+- Submit `sitemap.xml` using the Sitemaps section. It lists the four canonical public pages. `robots.txt` points crawlers to the sitemap and permits crawling.
+- Adding events or photos does not require changing either file: they appear on existing pages. If adding a new public page, add its canonical URL to the sitemap and give the page unique metadata.
+- Use URL Inspection to check indexing and the Performance report to see search queries. Repeated indexing requests are unnecessary. Indexing and ranking are not guaranteed.
+- If the website address changes, update `_config.yml`, canonical URLs, social metadata, JSON-LD, sitemap, robots.txt, and the links in this guide. Verify the new Search Console property. Coordinate redirects from the old address if authorized.
+- Update the club's Instagram bio, UW directory listings and partner links when the official URL changes.
