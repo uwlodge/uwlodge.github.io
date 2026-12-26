@@ -741,7 +741,7 @@ button.calendar-day.has-event:hover { background: var(--primary-dark); }
 
 /* Homepage river background */
 .hero:not(.hero-about) .hero-background {
-    background-image: url('assets/dji_fly_20230531_223004_364_1686122670463_photo.webp');
+    background-image: url('assets/dji_fly_20230531_223004_364_1686122670463_photo.jpg');
 }
 
 /* Darken homepage background for improved text readability */
