@@ -737,3 +737,20 @@ button.calendar-day.has-event:hover { background: var(--primary-dark); }
 
 /* Keep the five navigation links comfortable on smaller desktop screens. */
 @media (min-width: 769px) and (max-width: 1050px) { .nav-links { gap: 1rem; flex-wrap: wrap; justify-content: flex-end; } .navbar-content { gap: 1rem; } }
+
+
+/* Homepage river background */
+.hero:not(.hero-about) .hero-background {
+    background-image: url('assets/dji_fly_20230531_223004_364_1686122670463_photo.webp');
+}
+
+/* Darken homepage background for improved text readability */
+.hero:not(.hero-about) .hero-background::before {
+    background: linear-gradient(
+        135deg,
+        rgba(0, 0, 0, 0.50) 0%,
+        rgba(0, 0, 0, 0.50) 50%,
+        rgba(0, 0, 0, 0.50) 100%
+    );
+}
+
