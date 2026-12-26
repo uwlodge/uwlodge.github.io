@@ -1,3 +1,4 @@
+
 // THE LODGE — EVENT MANAGEMENT
 // Add real events inside the array below, using this format:
 // {
@@ -9,7 +10,18 @@
 // Save and commit this file in GitHub to publish your changes.
 // The example above is commented out and will not appear on the website.
 const events = [
-    // Add upcoming and past events here.
+    {
+        "date": "2027-01-20",
+        "title": "The Silent Salmon Killer: 6PPD-Q Panel",
+        "description": "3:30–5 p.m. | How did Tribal advocacy and UW scientific research uncover a tire-derived chemical responsible for coho salmon deaths, and how is that discovery driving environmental litigation and policy? Featuring Dr. Edward Kolodziej, Earthjustice attorney Elizabeth Forsyth, and more. Explore the discovery of 6PPD-quinone, its impacts on aquatic ecosystems, and the scientific and legal efforts underway to address it. Co-hosted by The Lodge and UW AWRA. Open to all UW students. Light food provided.",
+        "location": "UW School of Law, William H. Gates Hall, Room 138"
+    },
+    {
+        "date": "2027-01-23",
+        "title": "The Silent Salmon Killer: 6PPD-Q Field Visit",
+        "description": "10 a.m.–1 p.m. | Join UW graduate researchers, Earthjustice attorney Elizabeth Forsyth, and more at an active creek sampling site in West Seattle. Learn how scientists investigate 6PPD-quinone in urban waterways and how field research informs litigation, policy, and stormwater management. This outing complements the January 20 panel. Co-hosted by The Lodge and UW AWRA. Open to all UW students; no prior experience necessary. Carpooling from UW campus will be coordinated as needed.",
+        "location": "West Seattle creek — exact location to be announced"
+    }
 ];
 
 // Loading screen: preserve the original cabin animation on first visit.
@@ -38,6 +50,14 @@ document.addEventListener('DOMContentLoaded', () => {
 // preventing skipped months when navigating from the 29th, 30th, or 31st.
 const now = new Date();
 let currentDate = new Date(now.getFullYear(), now.getMonth(), 1);
+// Open to the next scheduled event month when it falls after this month.
+const todayKeyOnLoad = dateKey(now.getFullYear(), now.getMonth(), now.getDate());
+const nextEvent = events.filter(event => event.date >= todayKeyOnLoad)
+    .sort((a, b) => a.date.localeCompare(b.date))[0];
+if (nextEvent) {
+    const [year, month] = nextEvent.date.split('-').map(Number);
+    currentDate = new Date(year, month - 1, 1);
+}
 const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
     'July', 'August', 'September', 'October', 'November', 'December'];
 
