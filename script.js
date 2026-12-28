@@ -1,27 +1,28 @@
 
 // THE LODGE — EVENT MANAGEMENT
 //
-// Add new events to the array below using this format:
+// Add new events using this format:
 //
 // {
 //     date: "2027-01-15",
 //     title: "Event name",
 //     description: "Time, event details, and logistics.",
 //     location: "Meeting location",
-//     rsvp: "https://your-registration-link"
+//     rsvp: "https://your-registration-link",
+//     poster: "assets/events/event-folder/00-poster.webp"
 // }
 //
-// The RSVP field is optional.
-// Events without an RSVP link will not display an RSVP button.
+// RSVP and poster fields are optional.
 // Save and commit this file in GitHub to publish changes.
 
 const events = [
     {
         "date": "2027-01-20",
         "title": "The Silent Salmon Killer: 6PPD-Q Panel",
-        "description": "3:30–5 p.m. | Learn how Tribal advocacy and UW-led scientific research helped solve a decades-long mystery surrounding the deaths of coho salmon returning to spawn in Seattle-area streams, and how attorneys at Earthjustice are now working to hold tire manufacturers accountable and advance solutions. Featuring Dr. Edward Kolodziej, Earthjustice attorney Elizabeth Forsyth, and others, this interdisciplinary panel will explore the complex ways in which science, law, and policy are coming together to address a pervasive water pollution problem that threatens salmon throughout their range. Co-hosted by The Lodge and UW AWRA. Open to all UW students. Light food provided.",
+        "description": "3:30–5 p.m. | Learn how Tribal advocacy and UW-led scientific research helped solve a decades-long mystery surrounding the deaths of coho salmon returning to spawn in Seattle-area streams, and how attorneys at Earthjustice are now working to hold tire manufacturers accountable and advance solutions. Featuring Dr. Edward Kolodziej, Earthjustice Senior Attorney Elizabeth Forsyth, and WSB Engineering Senior Environmental Manager Tanya Dempsey, this interdisciplinary panel will explore the complex ways in which science, law, and policy are coming together to address a pervasive water pollution problem that threatens salmon throughout their range. Co-hosted by The Lodge and UW AWRA. Open to all UW students. Light food provided.",
         "location": "UW School of Law, William H. Gates Hall, Room 138",
-        "rsvp": "https://docs.google.com/forms/d/e/1FAIpQLSez8_JTvgG7F1p7trOgWk-fMPJh1JqFjI_uOErJxtLdu6qCdQ/viewform"
+        "rsvp": "https://docs.google.com/forms/d/e/1FAIpQLSez8_JTvgG7F1p7trOgWk-fMPJh1JqFjI_uOErJxtLdu6qCdQ/viewform",
+        "poster": "assets/events/2027-01-20-6ppd-q-panel/00-poster.png"
     },
     {
         "date": "2027-01-23",
@@ -35,14 +36,17 @@ const events = [
 // Loading screen: preserve the original cabin animation on first visit.
 document.addEventListener('DOMContentLoaded', () => {
     const loadingScreen = document.getElementById('loadingScreen');
+
     if (loadingScreen) {
         let alreadyVisited = false;
+
         try {
             alreadyVisited = sessionStorage.getItem('lodgeVisited') === 'true';
             sessionStorage.setItem('lodgeVisited', 'true');
         } catch (error) {
-            // If browser storage is blocked, the CSS animation still finishes.
+            // The CSS animation still finishes if storage is blocked.
         }
+
         if (alreadyVisited) {
             loadingScreen.style.display = 'none';
         } else {
@@ -51,17 +55,23 @@ document.addEventListener('DOMContentLoaded', () => {
             }, 2300);
         }
     }
+
     initializeCalendar();
 });
 
-// Calendar — the date is always the first of the displayed month,
-// preventing skipped months when navigating from the 29th, 30th, or 31st.
+// Calendar initialization.
 const now = new Date();
 let currentDate = new Date(now.getFullYear(), now.getMonth(), 1);
 
 // Open to the month containing the next scheduled event.
-const todayKeyOnLoad = dateKey(now.getFullYear(), now.getMonth(), now.getDate());
-const nextEvent = events.filter(event => event.date >= todayKeyOnLoad)
+const todayKeyOnLoad = dateKey(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate()
+);
+
+const nextEvent = events
+    .filter(event => event.date >= todayKeyOnLoad)
     .sort((a, b) => a.date.localeCompare(b.date))[0];
 
 if (nextEvent) {
@@ -70,12 +80,12 @@ if (nextEvent) {
 }
 
 const monthNames = [
-    'January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December'
+    'January', 'February', 'March', 'April',
+    'May', 'June', 'July', 'August',
+    'September', 'October', 'November', 'December'
 ];
 
 function initializeCalendar() {
-    // Pages without a calendar can safely use this script.
     const requiredIds = [
         'prevMonth',
         'nextMonth',
@@ -85,16 +95,22 @@ function initializeCalendar() {
         'showAllEvents'
     ];
 
+    // Pages without a calendar can safely use this script.
     if (!requiredIds.every(id => document.getElementById(id))) return;
 
-    document.getElementById('prevMonth').addEventListener('click', () => changeMonth(-1));
+    document.getElementById('prevMonth').addEventListener('click', () => {
+        changeMonth(-1);
+    });
 
-    document.getElementById('nextMonth').addEventListener('click', () => changeMonth(1));
+    document.getElementById('nextMonth').addEventListener('click', () => {
+        changeMonth(1);
+    });
 
     document.getElementById('showAllEvents').addEventListener('click', () => {
         document.querySelectorAll('.calendar-day[aria-pressed]').forEach(button => {
             button.setAttribute('aria-pressed', 'false');
         });
+
         renderEventsList();
     });
 
@@ -107,6 +123,7 @@ function changeMonth(offset) {
         currentDate.getMonth() + offset,
         1
     );
+
     renderCalendar();
 }
 
@@ -115,8 +132,6 @@ function dateKey(year, month, day) {
 }
 
 function formatDate(value) {
-    // Parse dates locally rather than as UTC midnight.
-    // This prevents incorrect dates in Pacific Time.
     const [year, month, day] = value.split('-').map(Number);
 
     return new Date(year, month - 1, day).toLocaleDateString('en-US', {
@@ -129,12 +144,14 @@ function formatDate(value) {
 
 function renderCalendar() {
     const calendarMonth = document.getElementById('calendarMonth');
+
     if (!calendarMonth) return;
 
     const year = currentDate.getFullYear();
     const month = currentDate.getMonth();
 
-    document.getElementById('currentMonth').textContent = `${monthNames[month]} ${year}`;
+    document.getElementById('currentMonth').textContent =
+        `${monthNames[month]} ${year}`;
 
     calendarMonth.replaceChildren();
 
@@ -159,13 +176,14 @@ function renderCalendar() {
     const daysInMonth = new Date(year, month + 1, 0).getDate();
 
     const today = new Date();
+
     const todayKey = dateKey(
         today.getFullYear(),
         today.getMonth(),
         today.getDate()
     );
 
-    // A consistent six-week grid, including surrounding-month dates.
+    // Consistent six-week calendar grid.
     for (let i = 0; i < 42; i++) {
         const day = i - firstDay + 1;
         const actualDate = new Date(year, month, day);
@@ -180,6 +198,7 @@ function renderCalendar() {
         const hasEvent = inMonth && events.some(event => event.date === key);
 
         const element = document.createElement(hasEvent ? 'button' : 'div');
+
         element.className = 'calendar-day';
         element.textContent = actualDate.getDate();
 
@@ -212,11 +231,13 @@ function renderCalendar() {
     }
 
     calendarMonth.appendChild(grid);
+
     renderEventsList();
 }
 
 function renderEventsList(selectedDate = null) {
     const list = document.getElementById('eventsList');
+
     if (!list) return;
 
     const monthPrefix = dateKey(
@@ -233,7 +254,7 @@ function renderEventsList(selectedDate = null) {
 
     list.replaceChildren();
 
-    // Display a message when no events are scheduled.
+    // Empty calendar message.
     if (!matching.length) {
         const message = document.createElement('div');
         message.className = 'no-events';
@@ -251,6 +272,7 @@ function renderEventsList(selectedDate = null) {
         link.textContent = 'Join our listserv for event announcements.';
 
         message.append(document.createElement('br'), link);
+
         return;
     }
 
@@ -281,19 +303,73 @@ function createEventElement(event) {
         item.appendChild(element);
     });
 
-    // Optional RSVP button for events with registration links.
-    if (event.rsvp) {
-        const rsvpButton = document.createElement('a');
+    // Optional RSVP button and flyer thumbnail.
+    if (event.rsvp || event.poster) {
+        const actions = document.createElement('div');
 
-        rsvpButton.href = event.rsvp;
-        rsvpButton.className = 'cta-button';
-        rsvpButton.textContent = 'RSVP for Event ↗';
-        rsvpButton.target = '_blank';
-        rsvpButton.rel = 'noopener noreferrer';
-        rsvpButton.style.display = 'inline-block';
-        rsvpButton.style.marginTop = '1rem';
+        actions.style.display = 'flex';
+        actions.style.flexWrap = 'wrap';
+        actions.style.alignItems = 'center';
+        actions.style.gap = '1rem';
+        actions.style.marginTop = '1rem';
 
-        item.appendChild(rsvpButton);
+        // RSVP button.
+        if (event.rsvp) {
+            const rsvpButton = document.createElement('a');
+
+            rsvpButton.href = event.rsvp;
+            rsvpButton.className = 'cta-button';
+            rsvpButton.textContent = 'RSVP for Event ↗';
+            rsvpButton.target = '_blank';
+            rsvpButton.rel = 'noopener noreferrer';
+
+            actions.appendChild(rsvpButton);
+        }
+
+        // Clickable event flyer.
+        if (event.poster) {
+            const posterLink = document.createElement('a');
+
+            posterLink.href = event.poster;
+            posterLink.target = '_blank';
+            posterLink.rel = 'noopener noreferrer';
+            posterLink.setAttribute('aria-label', `View full flyer for ${event.title}`);
+
+            posterLink.style.display = 'flex';
+            posterLink.style.flexDirection = 'column';
+            posterLink.style.alignItems = 'center';
+            posterLink.style.color = 'var(--primary-green)';
+            posterLink.style.fontSize = '0.85rem';
+            posterLink.style.fontWeight = '600';
+
+            const posterImage = document.createElement('img');
+
+            posterImage.src = event.poster;
+            posterImage.alt = `Promotional flyer for ${event.title}`;
+            posterImage.loading = 'lazy';
+            posterImage.decoding = 'async';
+
+            posterImage.style.width = '100px';
+            posterImage.style.maxWidth = '100%';
+            posterImage.style.height = 'auto';
+            posterImage.style.borderRadius = '4px';
+            posterImage.style.border = '1px solid var(--border-color)';
+
+            const posterLabel = document.createElement('span');
+            posterLabel.textContent = 'View Flyer ↗';
+
+            // Keep the clickable text link if the thumbnail cannot load.
+            posterImage.addEventListener('error', () => {
+                posterImage.style.display = 'none';
+            });
+
+            posterLink.appendChild(posterImage);
+            posterLink.appendChild(posterLabel);
+
+            actions.appendChild(posterLink);
+        }
+
+        item.appendChild(actions);
     }
 
     return item;
